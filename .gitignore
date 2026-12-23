@@ -1,0 +1,15 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Local settings (never commit)
+.env
+pgpass.conf
+
+# Backups: only the final plain dump is committed
+*.dump
+backup/dumps/*
+!backup/dumps/.gitkeep
+!backup/dumps/trekbase_full.sql
