@@ -1,0 +1,18 @@
+{% extends "admin_base.html" %}
+{% block title %}Bookings{% endblock %}
+{% block content %}
+<h1>Bookings</h1>
+<form class="inline" method="get">
+  <label>Status
+    <select name="status"><option value="">All</option>{% for s in statuses %}<option value="{{ s }}"{% if chosen == s %} selected{% endif %}>{{ s|capitalize }}</option>{% endfor %}</select>
+  </label>
+  <button>Show</button>
+</form>
+{% if error %}<p class="notice error" role="alert">{{ error }}</p>{% else %}
+<p class="count">{{ bookings|length }} bookings, newest first</p>
+<div class="scroll"><table>
+  <thead><tr><th>No.</th><th>Customer</th><th>Trek</th><th>Start</th><th class="num">People</th><th>Status</th><th class="num">Total</th><th class="num">Paid</th><th class="num">To pay</th></tr></thead>
+  <tbody>{% for b in bookings %}<tr><td>{{ b.booking_id }}</td><td>{{ b.customer_name }}</td><td><a href="/treks/{{ b.trek_id }}">{{ b.route_name }}</a></td><td>{{ b.start_date|day }}</td><td class="num">{{ b.group_size }}</td><td><span class="tag {{ b.status }}">{{ b.status }}</span></td><td class="num">{{ b.total_price|money }}</td><td class="num">{{ b.paid_amount|money }}</td><td class="num">{{ b.amount_due|money }}</td></tr>{% endfor %}</tbody>
+</table></div>
+{% endif %}
+{% endblock %}

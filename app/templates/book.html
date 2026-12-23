@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Book {{ trek.route_name }}{% endblock %}
+{% block content %}
+<p><a href="/treks/{{ trek.trek_id }}">Back to the trek</a></p>
+<h1>Book {{ trek.route_name }}</h1>
+<p>{{ trek.start_date|day }} to {{ trek.end_date|day }}, {{ trek.price_per_person|money }} per person. {{ trek.free_places }} of {{ trek.capacity }} places free.</p>
+{% if error %}<p class="notice error" role="alert">{{ error }}</p>{% endif %}
+{% if trek.free_places == 0 %}
+<p><a href="/">Choose another trek</a></p>
+{% else %}
+<form class="stack card" method="post">
+  <label>Name <input name="full_name" value="{{ form.full_name }}" maxlength="100" autocomplete="name" required></label>
+  <label>Email <input type="email" name="email" value="{{ form.email }}" maxlength="100" autocomplete="email" required></label>
+  <label>Phone <input type="tel" name="phone" value="{{ form.phone }}" maxlength="30" autocomplete="tel" required></label>
+  <label>Group size <input type="number" name="group_size" value="{{ form.group_size }}" min="1" max="{{ trek.capacity }}" required></label>
+  <label>Payment method
+    <select name="method">
+      {% for m in methods %}<option value="{{ m }}"{% if form.method == m %} selected{% endif %}>{{ m|capitalize }}</option>{% endfor %}
+    </select>
+  </label>
+  <p class="muted">The full price is recorded as paid. This is a demo, so no real money moves.</p>
+  <button>Book and pay</button>
+</form>
+{% endif %}
+{% endblock %}

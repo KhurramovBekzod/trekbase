@@ -1,0 +1,31 @@
+{% extends "admin_base.html" %}
+{% block title %}Manage treks{% endblock %}
+{% block content %}
+<h1>Treks</h1>
+{% if created %}<p class="notice success" role="status">The trek was created.</p>{% endif %}
+{% if error %}<p class="notice error" role="alert">{{ error }}</p>{% endif %}
+<h2>Schedule a new trek</h2>
+<form class="filters" method="post" action="/admin/treks">
+  <label>Route
+    <select name="route_id" required>
+      <option value="">Choose a route</option>
+      {% for r in routes %}<option value="{{ r.route_id }}"{% if form.route_id == r.route_id|string %} selected{% endif %}>{{ r.name }} ({{ r.duration_days }} days)</option>{% endfor %}
+    </select>
+  </label>
+  <label>Guide
+    <select name="guide_id" required>
+      <option value="">Choose a guide</option>
+      {% for g in guides %}<option value="{{ g.guide_id }}"{% if form.guide_id == g.guide_id|string %} selected{% endif %}>{{ g.full_name }}</option>{% endfor %}
+    </select>
+  </label>
+  <label>Start date <input type="date" name="start_date" value="{{ form.start_date }}" required></label>
+  <label>Price per person ($) <input type="number" name="price" value="{{ form.price }}" min="0.01" max="100000" step="0.01" required></label>
+  <label>Capacity <input type="number" name="capacity" value="{{ form.capacity }}" min="1" max="50" required></label>
+  <div class="actions"><button>Create trek</button></div>
+</form>
+<h2>All treks</h2>
+<div class="scroll"><table>
+  <thead><tr><th>No.</th><th>Route</th><th>Guide</th><th>Start</th><th>End</th><th class="num">Price</th><th class="num">Capacity</th><th class="num">Taken</th><th class="num">Free</th></tr></thead>
+  <tbody>{% for t in treks %}<tr><td>{{ t.trek_id }}</td><td><a href="/treks/{{ t.trek_id }}">{{ t.route_name }}</a></td><td>{{ t.guide_name }}</td><td>{{ t.start_date|day }}</td><td>{{ t.end_date|day }}</td><td class="num">{{ t.price_per_person|money }}</td><td class="num">{{ t.capacity }}</td><td class="num">{{ t.taken_places }}</td><td class="num">{{ t.free_places }}</td></tr>{% endfor %}</tbody>
+</table></div>
+{% endblock %}

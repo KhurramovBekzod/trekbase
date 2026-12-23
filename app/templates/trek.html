@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}{{ trek.route_name }}{% endblock %}
+{% block content %}
+{% if booked %}<p class="notice success" role="status">Your booking is confirmed and paid. You can find it under <a href="/my-bookings">My bookings</a>.</p>{% endif %}
+<p><a href="/">All treks</a></p>
+<h1>{{ trek.route_name }}</h1>
+<p class="lead">{{ trek.description }}</p>
+
+<div class="columns">
+  <div>
+    <section>
+      <h2>The route</h2>
+      <dl>
+        <dt>Region</dt><dd>{{ trek.region_name }}</dd>
+        <dt>Difficulty</dt><dd><span class="tag {{ trek.difficulty }}">{{ trek.difficulty }}</span></dd>
+        <dt>Length</dt><dd>{{ trek.duration_days }} days, {{ trek.distance_km }} km</dd>
+        <dt>Highest point</dt><dd>{{ "{:,}".format(trek.max_altitude_m) }} m</dd>
+      </dl>
+    </section>
+    <section>
+      <h2>Day by day</h2>
+      <ol class="days">
+        {% for n in nights %}
+        <li><strong>Day {{ n.night_number }}</strong> Night at {{ n.hut_name }} <span class="muted">{{ "{:,}".format(n.altitude_m) }} m, {{ n.beds }} beds</span></li>
+        {% endfor %}
+        <li><strong>Day {{ trek.duration_days }}</strong> End of the trek</li>
+      </ol>
+    </section>
+    <section>
+      <h2>Reviews of this route</h2>
+      {% if reviews %}
+      <p><strong>{{ reviews[0].average_rating }} out of 5</strong> from {{ reviews|length }} review{{ "s" if reviews|length != 1 }}</p>
+      <ul class="reviews">
+        {% for r in reviews %}
+        <li><p><strong>{{ r.rating }}/5</strong> {{ r.comment or "No comment." }}</p><p class="muted">{{ r.full_name }}, {{ r.created_at|day }}</p></li>
+        {% endfor %}
+      </ul>
+      {% else %}<p class="empty">Nobody has reviewed this route yet.</p>{% endif %}
+    </section>
+  </div>
+  <aside class="card">
+    <p class="price">{{ trek.price_per_person|money }} <span class="muted">per person</span></p>
+    <dl>
+      <dt>Start</dt><dd>{{ trek.start_date|day }}</dd>
+      <dt>End</dt><dd>{{ trek.end_date|day }}</dd>
+      <dt>Free places</dt><dd>{{ trek.free_places }} of {{ trek.capacity }}</dd>
+      <dt>Guide</dt><dd>{{ guide.full_name }}, {{ guide.certification_level }}{% if guide.languages %}<br><span class="muted">Speaks {{ guide.languages }}</span>{% endif %}</dd>
+    </dl>
+    {% if not trek.is_upcoming %}<p class="empty">This trek has already started.</p>
+    {% elif trek.free_places == 0 %}<p class="full">This trek is full.</p>
+    {% else %}<a class="button" href="/treks/{{ trek.trek_id }}/book">Book this trek</a>{% endif %}
+  </aside>
+</div>
+{% endblock %}

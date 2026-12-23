@@ -1,0 +1,49 @@
+{% extends "admin_base.html" %}
+{% block title %}Reports{% endblock %}
+{% block content %}
+<h1>Reports</h1>
+<section>
+  <h2>Occupancy of upcoming treks</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>Trek</th><th>Start</th><th>Guide</th><th class="num">Places taken</th><th>Occupancy</th></tr></thead>
+    <tbody>{% for t in occupancy %}
+      <tr><td><a href="/treks/{{ t.trek_id }}">{{ t.route_name }}</a></td><td>{{ t.start_date|day }}</td><td>{{ t.guide_name }}</td><td class="num">{{ t.taken_places }} of {{ t.capacity }}</td>
+      <td class="occupancy"><progress max="100" value="{{ t.percent }}" aria-label="Occupancy"></progress> {{ t.percent }}%</td></tr>
+    {% endfor %}</tbody>
+  </table></div>
+</section>
+<section>
+  <h2>Revenue per month and region</h2>
+  <p class="muted">Money received, by payment date. Cancelled bookings are left out. Months without payments are not shown.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Month</th><th class="num">Chui</th><th class="num">Issyk-Kul</th><th class="num">Naryn</th><th class="num">Osh</th><th class="num">Talas</th><th class="num">Jalal-Abad</th><th class="num">Total</th></tr></thead>
+    <tbody>{% for r in revenue %}
+      <tr><td>{{ r.month }}</td>{% for c in [r.chui, r.issyk_kul, r.naryn, r.osh, r.talas, r.jalal_abad] %}<td class="num{{ ' muted' if not c }}">{{ c|money }}</td>{% endfor %}<td class="num"><strong>{{ r.total|money }}</strong></td></tr>
+    {% endfor %}</tbody>
+    <tfoot><tr><th colspan="7">All months</th><td class="num"><strong>{{ revenue|sum(attribute="total")|money }}</strong></td></tr></tfoot>
+  </table></div>
+</section>
+<div class="two">
+  <section>
+    <h2>Guides by rating</h2>
+    <div class="scroll"><table>
+      <thead><tr><th class="num">Rank</th><th>Guide</th><th class="num">Rating</th><th class="num">Reviews</th></tr></thead>
+      <tbody>{% for g in guides %}<tr><td class="num">{{ g.rank }}</td><td>{{ g.full_name }}</td><td class="num">{{ g.average_rating }}</td><td class="num">{{ g.review_count }}</td></tr>{% endfor %}</tbody>
+    </table></div>
+  </section>
+  <section>
+    <h2>Most popular routes</h2>
+    <div class="scroll"><table>
+      <thead><tr><th>Route</th><th>Region</th><th class="num">Treks</th><th class="num">People</th></tr></thead>
+      <tbody>{% for r in routes %}<tr><td>{{ r.route_name }}</td><td>{{ r.region_name }}</td><td class="num">{{ r.treks }}</td><td class="num">{{ r.people }}</td></tr>{% endfor %}</tbody>
+    </table></div>
+  </section>
+</div>
+<section>
+  <h2>Customers with unpaid bookings</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>Customer</th><th>Email</th><th class="num">Bookings</th><th>Next start</th><th class="num">To pay</th></tr></thead>
+    <tbody>{% for u in unpaid %}<tr><td>{{ u.customer_name }}</td><td>{{ u.email }}</td><td class="num">{{ u.bookings }}</td><td>{{ u.next_start|day }}</td><td class="num">{{ u.amount_due|money }}</td></tr>{% endfor %}</tbody>
+  </table></div>
+</section>
+{% endblock %}

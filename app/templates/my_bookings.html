@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}My bookings{% endblock %}
+{% block content %}
+<h1>My bookings</h1>
+<form class="inline" method="post" action="/my-bookings">
+  <label>Email used for the booking <input type="email" name="email" value="{{ email }}" maxlength="100" autocomplete="email" required></label>
+  <button>Find bookings</button>
+</form>
+{% if message %}<p class="notice success" role="status">{{ message }}</p>{% endif %}
+{% if error %}<p class="notice error" role="alert">{{ error }}</p>{% endif %}
+{% if bookings %}
+<div class="scroll"><table>
+  <thead><tr><th>No.</th><th>Trek</th><th>Start</th><th class="num">People</th><th>Status</th><th class="num">Total</th><th class="num">Paid</th><th class="num">To pay</th><th></th></tr></thead>
+  <tbody>
+    {% for b in bookings %}
+    <tr>
+      <td>{{ b.booking_id }}</td><td><a href="/treks/{{ b.trek_id }}">{{ b.route_name }}</a></td><td>{{ b.start_date|day }}</td>
+      <td class="num">{{ b.group_size }}</td><td><span class="tag {{ b.status }}">{{ b.status }}</span></td>
+      <td class="num">{{ b.total_price|money }}</td><td class="num">{{ b.paid_amount|money }}</td><td class="num">{{ b.amount_due|money }}</td>
+      <td>{% if b.can_cancel %}<form method="post" action="/my-bookings/cancel"><input type="hidden" name="email" value="{{ email }}"><input type="hidden" name="booking_id" value="{{ b.booking_id }}"><button class="danger" aria-label="Cancel booking {{ b.booking_id }}">Cancel</button></form>{% endif %}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table></div>
+{% elif bookings is not none %}<p class="empty">No bookings found for this email.</p>{% endif %}
+{% endblock %}

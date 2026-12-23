@@ -1,0 +1,10 @@
+{% extends "admin_base.html" %}
+{% block title %}Customers{% endblock %}
+{% block content %}
+<h1>Customers</h1>
+<p class="count">{{ customers|length }} customers. Cancelled bookings are not counted.</p>
+<div class="scroll"><table>
+  <thead><tr><th>No.</th><th>Name</th><th>Email</th><th>Phone</th><th>Country</th><th class="num">Bookings</th><th class="num">Paid</th></tr></thead>
+  <tbody>{% for c in customers %}<tr><td>{{ c.customer_id }}</td><td>{{ c.full_name }}</td><td>{{ c.email }}</td><td>{{ c.phone }}</td><td>{{ c.country or "Not given" }}</td><td class="num">{{ c.bookings }}</td><td class="num">{{ c.paid|money }}</td></tr>{% endfor %}</tbody>
+</table></div>
+{% endblock %}

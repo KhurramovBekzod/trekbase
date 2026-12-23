@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Upcoming treks{% endblock %}
+{% block content %}
+<h1>Upcoming treks in Kyrgyzstan</h1>
+<form class="filters" method="get" action="/">
+  <label>Route name <input name="q" value="{{ form.q }}" maxlength="60" placeholder="for example kul"></label>
+  <label>Region
+    <select name="region">
+      <option value="">All regions</option>
+      {% for r in regions %}<option value="{{ r.region_id }}"{% if form.region == r.region_id|string %} selected{% endif %}>{{ r.name }}</option>{% endfor %}
+    </select>
+  </label>
+  <label>Difficulty
+    <select name="difficulty">
+      <option value="">Any difficulty</option>
+      {% for d in difficulties %}<option value="{{ d }}"{% if form.difficulty == d %} selected{% endif %}>{{ d|capitalize }}</option>{% endfor %}
+    </select>
+  </label>
+  <label>From <input type="date" name="date_from" value="{{ form.date_from }}"></label>
+  <label>To <input type="date" name="date_to" value="{{ form.date_to }}"></label>
+  <label>Sort by
+    <select name="sort">
+      {% for s in sort_options %}<option value="{{ s }}"{% if form.sort == s %} selected{% endif %}>{{ s|capitalize }}</option>{% endfor %}
+    </select>
+  </label>
+  <div class="actions"><button>Search</button> <a href="/">Clear</a></div>
+</form>
+
+{% if error %}
+<p class="notice error" role="alert">{{ error }}</p>
+{% elif not treks %}
+<p class="empty">No upcoming treks match your search. Try fewer filters.</p>
+{% else %}
+<p class="count">{{ treks|length }} trek{{ "s" if treks|length != 1 }}</p>
+<ul class="treks">
+  {% for t in treks %}
+  <li>
+    <div>
+      <h2><a href="/treks/{{ t.trek_id }}">{{ t.route_name }}</a></h2>
+      <p>{{ t.region_name }}, {{ t.duration_days }} days <span class="tag {{ t.difficulty }}">{{ t.difficulty }}</span></p>
+    </div>
+    <p>{{ t.start_date|day }}<br><span class="muted">to {{ t.end_date|day }}</span></p>
+    <p class="{{ 'full' if t.free_places == 0 }}">{% if t.free_places == 0 %}Full{% else %}{{ t.free_places }} of {{ t.capacity }} places free{% endif %}</p>
+    <p class="price">{{ t.price_per_person|money }}<br><span class="muted">per person</span></p>
+  </li>
+  {% endfor %}
+</ul>
+{% endif %}
+{% endblock %}
