@@ -148,7 +148,7 @@ Taken places = the sum of `group_size` for every booking that is not cancelled. 
 ## Known limits
 
 - The guide rule compares start dates only, as the brief says. Two treks of one guide could still overlap in the middle.
-- The overbooking trigger is safe at PostgreSQL's default isolation level (`READ COMMITTED`). At `REPEATABLE READ`, it could count from an old snapshot.
+- The overbooking trigger is safe at PostgreSQL's default isolation level (`READ COMMITTED`), which the app uses. At `REPEATABLE READ` it counts from an old snapshot and a race can overbook a trek, see `transactions/isolation_demo.md`.
 - The database does not check that `night_number` fits the route's length, or that mentors never form a circle.
 - Refunds are not modelled. Payments of cancelled bookings stay in the table, and revenue reports leave them out.
 - The review trigger checks the status when a review is written. Changing a reviewed booking's status later is not blocked.
