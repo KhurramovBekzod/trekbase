@@ -1,0 +1,61 @@
+customer_id,full_name,email,phone,country,date_of_birth
+1,Kanykei Ergeshova,kanykei.ergeshova@example.com,+996 700 699 001,Kyrgyzstan,2000-08-27
+2,Megan Caldwell,megan.caldwell@example.com,+1 555 470 002,United States,1986-11-22
+3,Jyldyz Ibraimova,jyldyz.ibraimova@example.com,+996 700 354 003,Kyrgyzstan,1976-02-16
+4,Lea Fontaine,lea.fontaine@example.com,+33 555 815 004,France,1981-11-24
+5,Sanne Dekker,sanne.dekker@example.com,+31 555 183 005,Netherlands,1986-12-08
+6,Minjun Seo,minjun.seo@example.com,+82 555 637 006,South Korea,2004-06-01
+7,Jasur Karimov,jasur.karimov@example.com,+998 555 996 007,Uzbekistan,1990-10-25
+8,Nurbek Kerimov,nurbek.kerimov@example.com,+996 700 846 008,Kyrgyzstan,2000-04-07
+9,Aida Asanova,aida.asanova@example.com,+996 700 394 009,Kyrgyzstan,1966-07-26
+10,Saltanat Mambetova,saltanat.mambetova@example.com,+996 700 220 010,Kyrgyzstan,1997-07-06
+11,Zarina Musaeva,zarina.musaeva@example.com,+996 700 268 011,Kyrgyzstan,
+12,Kanat Sultanov,kanat.sultanov@example.com,+996 700 255 012,Kyrgyzstan,2003-11-13
+13,Elnura Zhakypova,elnura.zhakypova@example.com,+996 700 531 013,Kyrgyzstan,1963-07-08
+14,Dana Kairatova,dana.kairatova@example.com,+7 555 784 014,Kazakhstan,1966-12-18
+15,Giulia Ferraro,giulia.ferraro@example.com,+39 555 882 015,Italy,1988-02-23
+16,Marta Zielinska,marta.zielinska@example.com,+48 555 448 016,Poland,1991-06-01
+17,Syrgak Niyazov,syrgak.niyazov@example.com,+996 700 708 017,,2004-07-23
+18,Hugo Mercier,hugo.mercier@example.com,+33 555 693 018,France,2000-12-04
+19,Tynchtyk Esenov,tynchtyk.esenov@example.com,+996 700 170 019,Kyrgyzstan,1968-05-24
+20,Rachel Donovan,rachel.donovan@example.com,+1 555 376 020,United States,2002-07-14
+21,Ruslan Toktosunov,ruslan.toktosunov@example.com,+996 700 813 021,Kyrgyzstan,1965-10-30
+22,Nilufar Rashidova,nilufar.rashidova@example.com,+998 555 162 022,Uzbekistan,
+23,Yerlan Suleimenov,yerlan.suleimenov@example.com,+7 555 762 023,Kazakhstan,1999-12-24
+24,Emily Hargreaves,emily.hargreaves@example.com,+44 555 391 024,United Kingdom,1994-08-11
+25,Tyler Brooks,tyler.brooks@example.com,+1 555 784 025,United States,1991-02-17
+26,Reto Baumann,reto.baumann@example.com,+41 555 123 026,Switzerland,2001-06-02
+27,Yui Okada,yui.okada@example.com,+81 555 463 027,Japan,1975-01-28
+28,Daan Visser,daan.visser@example.com,+31 555 725 028,Netherlands,1970-07-03
+29,Perizat Akmatova,perizat.akmatova@example.com,+996 700 605 029,Kyrgyzstan,1965-04-15
+30,Almaz Beishenov,almaz.beishenov@example.com,+996 700 323 030,Kyrgyzstan,1985-10-14
+31,Camille Laurent,camille.laurent@example.com,+33 555 232 031,France,1982-03-19
+32,Lukas Brandt,lukas.brandt@example.com,+49 555 507 032,Germany,1995-01-27
+33,Nina Zurcher,nina.zurcher@example.com,+41 555 992 033,Switzerland,
+34,Marie Schuster,marie.schuster@example.com,+49 555 182 034,,1974-12-04
+35,Mirlan Usenov,mirlan.usenov@example.com,+996 700 559 035,Kyrgyzstan,1996-01-13
+36,Eldiyar Turgunov,eldiyar.turgunov@example.com,+996 700 662 036,Kyrgyzstan,1984-12-04
+37,Ethan Marsh,ethan.marsh@example.com,+1 555 240 037,United States,1998-08-16
+38,Thomas Ashdown,thomas.ashdown@example.com,+44 555 984 038,United Kingdom,1984-12-23
+39,Felix Neumann,felix.neumann@example.com,+49 555 823 039,Germany,1997-04-04
+40,Sean O'Brien,sean.obrien@example.com,+353 555 467 040,Ireland,1994-02-17
+41,Nazgul Orozova,nazgul.orozova@example.com,+996 700 336 041,Kyrgyzstan,1973-07-16
+42,Jiwoo Han,jiwoo.han@example.com,+82 555 184 042,South Korea,1975-10-23
+43,Arman Nurpeisov,arman.nurpeisov@example.com,+7 555 254 043,Kazakhstan,1980-10-22
+44,Madina Akhmetova,madina.akhmetova@example.com,+7 555 774 044,Kazakhstan,
+45,Chyngyz Sadykov,chyngyz.sadykov@example.com,+996 700 112 045,Kyrgyzstan,2003-07-05
+46,Aigul Tashtanova,aigul.tashtanova@example.com,+996 700 951 046,Kyrgyzstan,1976-05-11
+47,Marat Dzhaparov,marat.dzhaparov@example.com,+996 700 369 047,Kyrgyzstan,1985-04-17
+48,Sardor Yusupov,sardor.yusupov@example.com,+998 555 104 048,Uzbekistan,1973-01-25
+49,Haruto Mori,haruto.mori@example.com,+81 555 529 049,Japan,1993-02-15
+50,Jonas Keller,jonas.keller@example.com,+49 555 724 050,Germany,1988-08-01
+51,Ulan Baktygulov,ulan.baktygulov@example.com,+996 700 228 051,,1964-11-04
+52,Dinara Kasymova,dinara.kasymova@example.com,+996 700 567 052,Kyrgyzstan,1995-03-15
+53,Hanna Vogel,hanna.vogel@example.com,+49 555 507 053,Germany,1995-10-17
+54,Pawel Nowicki,pawel.nowicki@example.com,+48 555 503 054,Poland,1969-04-15
+55,Begimai Osmonova,begimai.osmonova@example.com,+996 700 593 055,Kyrgyzstan,
+56,Bektur Alymkulov,bektur.alymkulov@example.com,+996 700 163 056,Kyrgyzstan,1977-02-05
+57,Oliver Whitfield,oliver.whitfield@example.com,+44 555 168 057,United Kingdom,1978-09-23
+58,Altynai Duishenova,altynai.duishenova@example.com,+996 700 551 058,Kyrgyzstan,1974-07-24
+59,Islam Maratov,islam.maratov@example.com,+996 700 212 059,Kyrgyzstan,1990-07-04
+60,Samat Abdykadyrov,samat.abdykadyrov@example.com,+996 700 715 060,Kyrgyzstan,1964-09-18

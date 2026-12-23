@@ -1,0 +1,13 @@
+guide_id,full_name,phone,email,certification_level,hire_date,is_active,mentor_id
+1,Bakyt Osmonov,+996 555 010 001,bakyt.osmonov@trekbase.example,master,2012-04-01,true,
+2,Gulnara Sydykova,+996 555 010 002,gulnara.sydykova@trekbase.example,master,2013-05-15,true,
+3,Azamat Toktogulov,+996 555 010 003,azamat.toktogulov@trekbase.example,senior,2015-03-10,true,1
+4,Nurlan Abdyldaev,+996 555 010 004,nurlan.abdyldaev@trekbase.example,senior,2016-06-01,true,1
+5,Cholpon Mamatova,+996 555 010 005,cholpon.mamatova@trekbase.example,senior,2016-04-20,true,2
+6,Ermek Kadyrov,+996 555 010 006,ermek.kadyrov@trekbase.example,guide,2018-05-05,true,3
+7,Aizada Bekova,+996 555 010 007,aizada.bekova@trekbase.example,guide,2019-03-18,true,3
+8,Daniyar Asanov,+996 555 010 008,daniyar.asanov@trekbase.example,guide,2020-06-12,true,5
+9,Meerim Zhumabaeva,+996 555 010 009,meerim.zhumabaeva@trekbase.example,guide,2021-04-08,true,6
+10,Kubat Isakov,+996 555 010 010,kubat.isakov@trekbase.example,guide,2022-05-02,true,4
+11,Aibek Moldobaev,+996 555 010 011,aibek.moldobaev@trekbase.example,assistant,2026-05-20,true,9
+12,Temir Dzhumaliev,+996 555 010 012,temir.dzhumaliev@trekbase.example,guide,2017-07-07,false,2

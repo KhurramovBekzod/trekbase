@@ -1,0 +1,16 @@
+route_id,region_id,name,difficulty,duration_days,distance_km,max_altitude_m,description
+1,2,Ala-Kul Loop,hard,4,55,3900,"High pass above the turquoise Ala-Kul lake, ending at the hot springs of Altyn-Arashan."
+2,2,Jyrgalan Valley Trek,moderate,4,52,3300,Green valleys and quiet passes east of Karakol.
+3,2,Altyn-Arashan Valley Walk,easy,2,28,2500,"Riverside walk to hot springs, open in every season."
+4,2,Jeti-Oguz to Karakol Valley,hard,5,64,3800,From the red cliffs of Jeti-Oguz over high passes to Karakol valley.
+5,2,Khan Tengri Base Camp,expert,9,110,4100,Long glacier trek on South Inylchek with views of Khan Tengri.
+6,3,Song-Kul Lake Trail,easy,3,38,3400,Summer pastures and yurt camps around Song-Kul lake.
+7,3,Tash-Rabat to Chatyr-Kul,moderate,3,40,3960,From the old stone caravanserai to a remote border lake.
+8,3,Kol-Suu Lake Trek,moderate,3,34,3550,A narrow lake between high rock walls.
+9,1,Ak-Sai Glacier,hard,2,22,3400,Steep climb in Ala-Archa park to the Ratsek hut and the glacier.
+10,1,Chon-Kemin Valley Trek,easy,4,48,2800,Forest and river scenery close to Bishkek.
+11,4,Lenin Peak Base Camp,moderate,3,30,4130,"Lakes, flower meadows and a view of Lenin Peak."
+12,4,Alay Heights,hard,6,78,4185,High passes of the Alay range with wide Pamir views.
+13,5,Besh-Tash Lake Trek,moderate,3,45,3050,Quiet valley south of Talas with a mountain lake.
+14,6,Arslanbob Walnut Forest,easy,2,24,2100,Waterfalls and the great walnut forest.
+15,6,Sary-Chelek Lake Trek,moderate,4,46,2450,Forest lakes of the Sary-Chelek nature reserve.
