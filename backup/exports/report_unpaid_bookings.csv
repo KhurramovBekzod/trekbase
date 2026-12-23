@@ -1,0 +1,28 @@
+booking_id,customer_name,email,route_name,start_date,status,total_price,paid_amount,amount_due
+111,Kanat Sultanov,kanat.sultanov@example.com,Altyn-Arashan Valley Walk,2027-01-09,confirmed,240.00,72.00,168.00
+146,Ruslan Toktosunov,ruslan.toktosunov@example.com,Altyn-Arashan Valley Walk,2027-01-09,confirmed,240.00,72.00,168.00
+148,Kanat Sultanov,kanat.sultanov@example.com,Ak-Sai Glacier,2027-01-30,confirmed,360.00,108.00,252.00
+108,Minjun Seo,minjun.seo@example.com,Arslanbob Walnut Forest,2027-03-27,confirmed,240.00,72.00,168.00
+112,Emily Hargreaves,emily.hargreaves@example.com,Altyn-Arashan Valley Walk,2027-04-24,confirmed,360.00,108.00,252.00
+113,Hugo Mercier,hugo.mercier@example.com,Altyn-Arashan Valley Walk,2027-04-24,confirmed,240.00,72.00,168.00
+122,Ruslan Toktosunov,ruslan.toktosunov@example.com,Altyn-Arashan Valley Walk,2027-04-24,pending,120.00,0,120.00
+109,Hugo Mercier,hugo.mercier@example.com,Chon-Kemin Valley Trek,2027-05-08,confirmed,720.00,216.00,504.00
+126,Haruto Mori,haruto.mori@example.com,Chon-Kemin Valley Trek,2027-05-08,confirmed,480.00,144.00,336.00
+131,Ulan Baktygulov,ulan.baktygulov@example.com,Chon-Kemin Valley Trek,2027-05-08,confirmed,240.00,72.00,168.00
+94,Kanykei Ergeshova,kanykei.ergeshova@example.com,Arslanbob Walnut Forest,2027-05-22,pending,240.00,0,240.00
+129,Ruslan Toktosunov,ruslan.toktosunov@example.com,Arslanbob Walnut Forest,2027-05-22,confirmed,120.00,36.00,84.00
+149,Emily Hargreaves,emily.hargreaves@example.com,Sary-Chelek Lake Trek,2027-06-05,pending,600.00,0,600.00
+91,Almaz Beishenov,almaz.beishenov@example.com,Ak-Sai Glacier,2027-06-12,confirmed,180.00,54.00,126.00
+119,Kanykei Ergeshova,kanykei.ergeshova@example.com,Song-Kul Lake Trail,2027-06-19,confirmed,330.00,99.00,231.00
+125,Madina Akhmetova,madina.akhmetova@example.com,Song-Kul Lake Trail,2027-06-19,pending,360.00,0,360.00
+121,Emily Hargreaves,emily.hargreaves@example.com,Lenin Peak Base Camp,2027-07-03,confirmed,210.00,63.00,147.00
+123,Tynchtyk Esenov,tynchtyk.esenov@example.com,Ala-Kul Loop,2027-07-03,confirmed,720.00,216.00,504.00
+130,Nilufar Rashidova,nilufar.rashidova@example.com,Lenin Peak Base Camp,2027-07-03,confirmed,225.00,67.50,157.50
+138,Yui Okada,yui.okada@example.com,Ala-Kul Loop,2027-07-03,confirmed,720.00,216.00,504.00
+102,Ruslan Toktosunov,ruslan.toktosunov@example.com,Kol-Suu Lake Trek,2027-07-10,confirmed,450.00,135.00,315.00
+107,Giulia Ferraro,giulia.ferraro@example.com,Kol-Suu Lake Trek,2027-07-10,confirmed,225.00,67.50,157.50
+103,Aida Asanova,aida.asanova@example.com,Jeti-Oguz to Karakol Valley,2027-07-24,pending,435.00,0,435.00
+132,Ulan Baktygulov,ulan.baktygulov@example.com,Jeti-Oguz to Karakol Valley,2027-07-24,confirmed,900.00,270.00,630.00
+150,Syrgak Niyazov,syrgak.niyazov@example.com,Jeti-Oguz to Karakol Valley,2027-07-24,pending,900.00,0,900.00
+120,Madina Akhmetova,madina.akhmetova@example.com,Alay Heights,2027-08-14,pending,1620.00,0,1620.00
+128,Sean O'Brien,sean.obrien@example.com,Ala-Kul Loop,2027-08-28,pending,720.00,0,720.00

@@ -112,8 +112,10 @@ CREATE TABLE reviews (
 );
 
 \echo '===== SCHEMA, PART 5: triggers for rules a CHECK cannot express ====='
+-- SET search_path lets the triggers find the tables during a restore too
 -- Rule 1: a trek is never overbooked
-CREATE OR REPLACE FUNCTION check_trek_capacity() RETURNS trigger LANGUAGE plpgsql AS $$
+CREATE OR REPLACE FUNCTION check_trek_capacity() RETURNS trigger LANGUAGE plpgsql
+SET search_path = public AS $$
 DECLARE
     places INTEGER;
     taken  INTEGER;
@@ -142,7 +144,8 @@ BEFORE INSERT OR UPDATE OF trek_id, group_size, status ON bookings
 FOR EACH ROW EXECUTE FUNCTION check_trek_capacity();
 
 -- Rule 2: capacity cannot go below the places already taken
-CREATE OR REPLACE FUNCTION check_capacity_change() RETURNS trigger LANGUAGE plpgsql AS $$
+CREATE OR REPLACE FUNCTION check_capacity_change() RETURNS trigger LANGUAGE plpgsql
+SET search_path = public AS $$
 DECLARE
     taken INTEGER;
 BEGIN
@@ -163,7 +166,8 @@ BEFORE UPDATE OF capacity ON treks
 FOR EACH ROW EXECUTE FUNCTION check_capacity_change();
 
 -- Rule 3: only completed bookings can be reviewed
-CREATE OR REPLACE FUNCTION check_review_booking() RETURNS trigger LANGUAGE plpgsql AS $$
+CREATE OR REPLACE FUNCTION check_review_booking() RETURNS trigger LANGUAGE plpgsql
+SET search_path = public AS $$
 DECLARE
     booking_status TEXT;
 BEGIN

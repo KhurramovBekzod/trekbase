@@ -1,0 +1,19 @@
+trek_id,route_name,start_date,guide_name,capacity,taken_places,free_places,occupancy_percent
+23,Altyn-Arashan Valley Walk,2027-01-09,Nurlan Abdyldaev,8,8,0,100.0
+24,Ak-Sai Glacier,2027-01-30,Daniyar Asanov,8,5,3,62.5
+25,Arslanbob Walnut Forest,2027-03-27,Cholpon Mamatova,12,3,9,25.0
+26,Altyn-Arashan Valley Walk,2027-04-24,Kubat Isakov,12,7,5,58.3
+27,Chon-Kemin Valley Trek,2027-05-08,Ermek Kadyrov,12,10,2,83.3
+28,Arslanbob Walnut Forest,2027-05-22,Meerim Zhumabaeva,14,3,11,21.4
+29,Sary-Chelek Lake Trek,2027-06-05,Cholpon Mamatova,10,4,6,40.0
+30,Ak-Sai Glacier,2027-06-12,Daniyar Asanov,8,2,6,25.0
+31,Song-Kul Lake Trail,2027-06-19,Nurlan Abdyldaev,14,10,4,71.4
+32,Ala-Kul Loop,2027-07-03,Bakyt Osmonov,10,8,2,80.0
+33,Lenin Peak Base Camp,2027-07-03,Azamat Toktogulov,12,5,7,41.7
+34,Kol-Suu Lake Trek,2027-07-10,Aizada Bekova,10,9,1,90.0
+35,Khan Tengri Base Camp,2027-07-24,Bakyt Osmonov,6,6,0,100.0
+36,Jeti-Oguz to Karakol Valley,2027-07-24,Meerim Zhumabaeva,8,5,3,62.5
+37,Jyrgalan Valley Trek,2027-08-07,Ermek Kadyrov,10,0,10,0.0
+38,Alay Heights,2027-08-14,Gulnara Sydykova,8,6,2,75.0
+39,Ala-Kul Loop,2027-08-28,Azamat Toktogulov,10,2,8,20.0
+40,Tash-Rabat to Chatyr-Kul,2027-09-11,Aizada Bekova,10,0,10,0.0

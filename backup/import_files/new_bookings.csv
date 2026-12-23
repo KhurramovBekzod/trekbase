@@ -1,0 +1,4 @@
+customer_email,trek_id,group_size,status
+aizat.import@example.com,40,2,confirmed
+bolot.import@example.com,40,1,pending
+carla.import@example.com,37,3,confirmed

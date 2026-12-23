@@ -1,0 +1,8 @@
+line_number,full_name,email,phone,country,date_of_birth
+1,Dastan Import,dastan.import@example.com,+996 700 333 904,Kyrgyzstan,1990-01-15
+2,Elena Import,elena.import@example.com,+49 555 333 905,Germany,31-31-1990
+3,Farid Import,farid.import@example.com,+998 555 333 906,Uzbekistan,1985-06-20
+four,Gita Import,gita.import@example.com,+44 555 333 907,United Kingdom,1991-03-08
+5,Henrik Import,henrik.import@example.com,+31 555 333 908,Netherlands,unknown
+6,Ilyas Import,not-an-email,+996 700 333 909,Kyrgyzstan,1999-11-11
+7,Aizat Import,aizat.import@example.com,+996 700 333 901,Kyrgyzstan,1995-02-11
