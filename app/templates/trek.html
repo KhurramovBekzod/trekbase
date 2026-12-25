@@ -2,17 +2,17 @@
 {% block title %}{{ trek.route_name }}{% endblock %}
 {% block content %}
 {% if booked %}<p class="notice success" role="status">Your booking is confirmed and paid. You can find it under <a href="/my-bookings">My bookings</a>.</p>{% endif %}
-<p><a href="/">All treks</a></p>
+<p class="back"><a href="/">&larr; All treks</a></p>
 <h1>{{ trek.route_name }}</h1>
 <p class="lead">{{ trek.description }}</p>
 
 <div class="columns">
-  <div>
+  <div class="card">
     <section>
       <h2>The route</h2>
       <dl>
         <dt>Region</dt><dd>{{ trek.region_name }}</dd>
-        <dt>Difficulty</dt><dd><span class="tag {{ trek.difficulty }}">{{ trek.difficulty }}</span></dd>
+        <dt>Difficulty</dt><dd><span class="tag {{ trek.difficulty }}">{{ trek.difficulty|capitalize }}</span></dd>
         <dt>Length</dt><dd>{{ trek.duration_days }} days, {{ trek.distance_km }} km</dd>
         <dt>Highest point</dt><dd>{{ "{:,}".format(trek.max_altitude_m) }} m</dd>
       </dl>
@@ -32,7 +32,7 @@
       <p><strong>{{ reviews[0].average_rating }} out of 5</strong> from {{ reviews|length }} review{{ "s" if reviews|length != 1 }}</p>
       <ul class="reviews">
         {% for r in reviews %}
-        <li><p><strong>{{ r.rating }}/5</strong> {{ r.comment or "No comment." }}</p><p class="muted">{{ r.full_name }}, {{ r.created_at|day }}</p></li>
+        <li><p><span class="stars" role="img" aria-label="{{ r.rating }} out of 5">{{ "★" * r.rating }}<span>{{ "★" * (5 - r.rating) }}</span></span> {{ r.comment or "No comment." }}</p><p class="muted">{{ r.full_name }}, {{ r.created_at|day }}</p></li>
         {% endfor %}
       </ul>
       {% else %}<p class="empty">Nobody has reviewed this route yet.</p>{% endif %}

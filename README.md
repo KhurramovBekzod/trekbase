@@ -142,7 +142,7 @@ trekbase/
 ├── app/                   the web app
 │   ├── routers/           pages and their SQL
 │   ├── templates/         HTML
-│   └── static/            CSS
+│   └── static/            CSS and the home page picture
 ├── docs/                  ER diagram, normalization, lab topics map, screenshots
 └── university_required/   pgAdmin diagram and Oracle certificate
 ```

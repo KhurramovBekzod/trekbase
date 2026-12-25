@@ -1,9 +1,9 @@
 {% extends "base.html" %}
 {% block title %}Book {{ trek.route_name }}{% endblock %}
 {% block content %}
-<p><a href="/treks/{{ trek.trek_id }}">Back to the trek</a></p>
+<p class="back"><a href="/treks/{{ trek.trek_id }}">&larr; Back to the trek</a></p>
 <h1>Book {{ trek.route_name }}</h1>
-<p>{{ trek.start_date|day }} to {{ trek.end_date|day }}, {{ trek.price_per_person|money }} per person. {{ trek.free_places }} of {{ trek.capacity }} places free.</p>
+<p class="lead">{{ trek.start_date|day }} to {{ trek.end_date|day }}, {{ trek.price_per_person|money }} per person. {{ trek.free_places }} of {{ trek.capacity }} places free.</p>
 {% if error %}<p class="notice error" role="alert">{{ error }}</p>{% endif %}
 {% if trek.free_places == 0 %}
 <p><a href="/">Choose another trek</a></p>

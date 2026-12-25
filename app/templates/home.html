@@ -1,8 +1,16 @@
 {% extends "base.html" %}
 {% block title %}Upcoming treks{% endblock %}
+{% block hero %}
+{# The picture is smaller during a search, so the results are visible at once. #}
+<div class="hero{{ ' small' if request.url.query }}">
+  <div class="wrap">
+    <h1>Trek the mountains of Kyrgyzstan</h1>
+    <p>Guided treks of 2 to 9 days, with a bed in a hut or yurt camp every night.</p>
+  </div>
+</div>
+{% endblock %}
 {% block content %}
-<h1>Upcoming treks in Kyrgyzstan</h1>
-<form class="filters" method="get" action="/">
+<form class="filters search" method="get" action="/">
   <label>Route name <input name="q" value="{{ form.q }}" maxlength="60" placeholder="for example kul"></label>
   <label>Region
     <select name="region">
@@ -16,32 +24,32 @@
       {% for d in difficulties %}<option value="{{ d }}"{% if form.difficulty == d %} selected{% endif %}>{{ d|capitalize }}</option>{% endfor %}
     </select>
   </label>
-  <label>From <input type="date" name="date_from" value="{{ form.date_from }}"></label>
-  <label>To <input type="date" name="date_to" value="{{ form.date_to }}"></label>
+  <label>Start date from <input type="date" name="date_from" value="{{ form.date_from }}"></label>
+  <label>Start date to <input type="date" name="date_to" value="{{ form.date_to }}"></label>
   <label>Sort by
     <select name="sort">
       {% for s in sort_options %}<option value="{{ s }}"{% if form.sort == s %} selected{% endif %}>{{ s|capitalize }}</option>{% endfor %}
     </select>
   </label>
-  <div class="actions"><button>Search</button> <a href="/">Clear</a></div>
+  <div class="actions"><button>Search treks</button>{% if request.url.query %} <a href="/">Clear search</a>{% endif %}</div>
 </form>
 
 {% if error %}
 <p class="notice error" role="alert">{{ error }}</p>
 {% elif not treks %}
-<p class="empty">No upcoming treks match your search. Try fewer filters.</p>
+<div class="card nothing"><h2>No treks match your search</h2><p>Try fewer filters, or <a href="/">see all upcoming treks</a>.</p></div>
 {% else %}
-<p class="count">{{ treks|length }} trek{{ "s" if treks|length != 1 }}</p>
+<h2 class="results">{{ treks|length }} upcoming trek{{ "s" if treks|length != 1 }}</h2>
 <ul class="treks">
   {% for t in treks %}
-  <li>
-    <div>
-      <h2><a href="/treks/{{ t.trek_id }}">{{ t.route_name }}</a></h2>
-      <p>{{ t.region_name }}, {{ t.duration_days }} days <span class="tag {{ t.difficulty }}">{{ t.difficulty }}</span></p>
+  <li class="card {{ t.difficulty }}">
+    <p class="where">{{ t.region_name }} <span class="tag {{ t.difficulty }}">{{ t.difficulty|capitalize }}</span></p>
+    <h3><a href="/treks/{{ t.trek_id }}">{{ t.route_name }}</a></h3>
+    <p>{{ t.start_date|day }} to {{ t.end_date|day }}<br><span class="muted">{{ t.duration_days }} days</span></p>
+    <div class="bottom">
+      <p class="price">{{ t.price_per_person|money }} <span class="muted">per person</span></p>
+      <p class="{{ 'full' if t.free_places == 0 else 'few' if t.free_places <= 3 }}">{% if t.free_places == 0 %}Full{% elif t.free_places <= 3 %}Only {{ t.free_places }} place{{ "s" if t.free_places != 1 }} left{% else %}{{ t.free_places }} places free{% endif %}</p>
     </div>
-    <p>{{ t.start_date|day }}<br><span class="muted">to {{ t.end_date|day }}</span></p>
-    <p class="{{ 'full' if t.free_places == 0 }}">{% if t.free_places == 0 %}Full{% else %}{{ t.free_places }} of {{ t.capacity }} places free{% endif %}</p>
-    <p class="price">{{ t.price_per_person|money }}<br><span class="muted">per person</span></p>
   </li>
   {% endfor %}
 </ul>

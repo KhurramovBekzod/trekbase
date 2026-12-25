@@ -8,20 +8,22 @@
   <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
+  {% set path = request.url.path %}
   <header>
     <div class="wrap bar">
       <a class="brand" href="/">TrekBase</a>
-      <nav>
-        <a href="/">Treks</a>
-        <a href="/my-bookings">My bookings</a>
-        <a href="/admin">Admin</a>
+      <nav aria-label="Main">
+        <a href="/"{% if path == "/" or path.startswith("/treks") %} aria-current="page"{% endif %}>Treks</a>
+        <a href="/my-bookings"{% if path.startswith("/my-bookings") %} aria-current="page"{% endif %}>My bookings</a>
+        <a href="/admin"{% if path.startswith("/admin") %} aria-current="page"{% endif %}>Admin</a>
       </nav>
     </div>
   </header>
   {% block subnav %}{% endblock %}
+  {% block hero %}{% endblock %}
   <main class="wrap">
     {% block content %}{% endblock %}
   </main>
-  <footer class="wrap">TrekBase, a database course project. All people and bookings are invented.</footer>
+  <footer><p class="wrap">TrekBase, a database course project. All people and bookings are invented.</p></footer>
 </body>
 </html>
