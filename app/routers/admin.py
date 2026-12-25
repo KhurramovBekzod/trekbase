@@ -39,6 +39,30 @@ MONTHLY_REVENUE = """
     ORDER BY month DESC
 """
 
+# Two rows: this month first, then the month before. A month without payments gives 0, not a missing row.
+MONTH_COMPARISON = """
+    WITH months AS (
+        SELECT (DATE_TRUNC('month', CURRENT_DATE) - n * INTERVAL '1 month')::DATE AS first_day
+        FROM GENERATE_SERIES(0, 1) AS n
+    )
+    SELECT m.first_day,
+           (SELECT COALESCE(SUM(p.amount), 0)
+            FROM payments p
+            JOIN bookings b ON b.booking_id = p.booking_id
+            WHERE b.status <> 'cancelled'
+              AND p.paid_at >= m.first_day AND p.paid_at < m.first_day + INTERVAL '1 month') AS money,
+           (SELECT COUNT(*)
+            FROM bookings b
+            WHERE b.status <> 'cancelled'
+              AND b.booked_at >= m.first_day AND b.booked_at < m.first_day + INTERVAL '1 month') AS bookings,
+           (SELECT COALESCE(SUM(b.group_size), 0)
+            FROM bookings b
+            WHERE b.status <> 'cancelled'
+              AND b.booked_at >= m.first_day AND b.booked_at < m.first_day + INTERVAL '1 month') AS people
+    FROM months m
+    ORDER BY m.first_day DESC
+"""
+
 GUIDE_RANKING = """
     SELECT RANK() OVER (ORDER BY average_rating DESC) AS rank,
            full_name, certification_level, average_rating, review_count
@@ -90,6 +114,11 @@ CUSTOMERS = """
            COALESCE(SUM(b.paid_amount) FILTER (WHERE b.status <> 'cancelled'), 0) AS paid
     FROM customers c
     LEFT JOIN booking_details b ON b.customer_id = c.customer_id
+    WHERE %(search)s::TEXT IS NULL
+       OR c.full_name ILIKE %(search)s
+       OR c.email ILIKE %(search)s
+       OR c.country ILIKE %(search)s
+       OR REPLACE(c.phone, ' ', '') ILIKE %(phone)s
     GROUP BY c.customer_id
     ORDER BY c.full_name
 """
@@ -103,17 +132,31 @@ BOOKINGS = """
 """
 
 
+def compare_months(this_month, last_month):
+    """One entry per number, with the change in percent. There is no percent if last month was 0."""
+    result = []
+    for key, label in [("money", "Money received"), ("bookings", "New bookings"), ("people", "People booked")]:
+        now, before = this_month[key], last_month[key]
+        result.append({
+            "label": label, "is_money": key == "money", "now": now, "before": before,
+            "largest": max(now, before, 1),
+            "change": round(100 * (now - before) / before) if before else None,
+        })
+    return result
+
+
 @router.get("")
 def dashboard(request: Request):
     with connect() as conn:
         reports = {
             "occupancy": conn.execute(OCCUPANCY).fetchall(),
             "revenue": conn.execute(MONTHLY_REVENUE).fetchall(),
+            "months": conn.execute(MONTH_COMPARISON).fetchall(),
             "guides": conn.execute(GUIDE_RANKING).fetchall(),
             "routes": conn.execute(POPULAR_ROUTES).fetchall(),
             "unpaid": conn.execute(UNPAID).fetchall(),
         }
-    return page(request, "admin_dashboard.html", **reports)
+    return page(request, "admin_dashboard.html", comparison=compare_months(*reports["months"]), **reports)
 
 
 def show_treks(request, form, error=None, status=200, created=False):
@@ -153,11 +196,31 @@ def create_trek(request: Request, route_id: str = Form(""), guide_id: str = Form
     return RedirectResponse("/admin/treks?created=yes", status_code=303)
 
 
+def show_customers(request, search=""):
+    rows, error = [], None
+    try:
+        wanted = check.text(search, "Search", 100, required=False)
+        filters = {
+            "search": check.like_pattern(wanted) if wanted else None,
+            "phone": check.like_pattern(wanted.replace(" ", "")) if wanted else None,
+        }
+        with connect() as conn:
+            rows = conn.execute(CUSTOMERS, filters).fetchall()
+    except check.InputError as problem:
+        error = str(problem)
+    return page(request, "admin_customers.html", 400 if error else 200, customers=rows,
+                search=search.strip(), error=error)
+
+
 @router.get("/customers")
 def customers(request: Request):
-    with connect() as conn:
-        rows = conn.execute(CUSTOMERS).fetchall()
-    return page(request, "admin_customers.html", customers=rows)
+    return show_customers(request)
+
+
+# POST keeps names, emails and phone numbers out of the address bar and the server log.
+@router.post("/customers")
+def search_customers(request: Request, search: str = Form("")):
+    return show_customers(request, search)
 
 
 @router.get("/bookings")

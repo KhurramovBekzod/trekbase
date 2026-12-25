@@ -78,3 +78,9 @@ def choice(value, label, allowed, required=True):
     if value not in allowed:
         raise InputError(f"{label} is not one of the options.")
     return value
+
+
+def like_pattern(name):
+    """%, _ and \\ have a special meaning in ILIKE, so they are escaped to search for them as text."""
+    escaped = name.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
+    return f"%{escaped}%"

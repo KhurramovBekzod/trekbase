@@ -66,6 +66,8 @@ I tried these on 24 December 2026. Before and after each one, I compared a finge
 | Booking form, name | `Web'); DROP TABLE reviews; --` | Booking made, **the text is saved as a strange name** | only the new booking |
 | Admin, price | `1); DROP TABLE treks; --` | Refused, not a number | unchanged |
 | Admin, status (URL) | `x' OR '1'='1` | Refused, not in the list | unchanged |
+| Admin, customer search | `' OR '1'='1` | No customer found | unchanged |
+| Admin, customer search | `x'); DROP TABLE customers; --` | No customer found | unchanged |
 
 The name and the three `@x.com` emails are the most interesting tests. They passed the input checks and reached the database, and the parameters alone made them harmless.
 
@@ -91,8 +93,9 @@ Each statement is a fixed constant at the top of its file. I checked every `exec
 | `bookings.py` | `BOOKINGS_BY_EMAIL` | email |
 | `bookings.py` | `LOCK_BOOKING` | booking id, email |
 | `bookings.py` | `CANCEL_BOOKING` | booking id |
-| `admin.py` | `OCCUPANCY`, `MONTHLY_REVENUE`, `GUIDE_RANKING`, `POPULAR_ROUTES`, `UNPAID` | none, no user input |
-| `admin.py` | `ALL_TREKS`, `ROUTES`, `ACTIVE_GUIDES`, `CUSTOMERS` | none, no user input |
+| `admin.py` | `OCCUPANCY`, `MONTHLY_REVENUE`, `MONTH_COMPARISON`, `GUIDE_RANKING`, `POPULAR_ROUTES`, `UNPAID` | none, no user input |
+| `admin.py` | `ALL_TREKS`, `ROUTES`, `ACTIVE_GUIDES` | none, no user input |
+| `admin.py` | `CUSTOMERS` | search text, phone |
 | `admin.py` | `CREATE_TREK` | start date, price, capacity, route id, guide id |
 | `admin.py` | `BOOKINGS` | status |
 

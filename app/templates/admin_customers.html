@@ -2,9 +2,18 @@
 {% block title %}Customers{% endblock %}
 {% block content %}
 <h1>Customers</h1>
-<p class="count">{{ customers|length }} customers. Cancelled bookings are not counted.</p>
+<form class="inline card" method="post" action="/admin/customers">
+  <label>Name, email, phone or country <input type="search" name="search" value="{{ search }}" maxlength="100"></label>
+  <button>Search</button>
+  {% if search %}<a class="clear" href="/admin/customers">Show all customers</a>{% endif %}
+</form>
+{% if error %}<p class="notice error" role="alert">{{ error }}</p>
+{% elif not customers %}<div class="card nothing"><h2>No customer matches “{{ search }}”</h2><p>Try a shorter part of the name, email or phone number.</p></div>
+{% else %}
+<p class="count">{{ customers|length }} customer{{ "s" if customers|length != 1 }}{% if search %} found for “{{ search }}”{% endif %}. Cancelled bookings are not counted.</p>
 <div class="scroll"><table>
   <thead><tr><th>No.</th><th>Name</th><th>Email</th><th>Phone</th><th>Country</th><th class="num">Bookings</th><th class="num">Paid</th></tr></thead>
   <tbody>{% for c in customers %}<tr><td>{{ c.customer_id }}</td><td>{{ c.full_name }}</td><td>{{ c.email }}</td><td>{{ c.phone }}</td><td>{{ c.country or "Not given" }}</td><td class="num">{{ c.bookings }}</td><td class="num">{{ c.paid|money }}</td></tr>{% endfor %}</tbody>
 </table></div>
+{% endif %}
 {% endblock %}

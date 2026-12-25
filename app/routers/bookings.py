@@ -6,13 +6,15 @@ from psycopg import errors
 from app import validation as check
 from app.db import connect
 from app.pages import not_found, page
+from app.routers.public import ITINERARY
 
 router = APIRouter()
 
 TREK_TO_BOOK = """
-    SELECT trek_id, route_name, start_date, end_date, price_per_person, capacity, free_places
-    FROM trek_details
-    WHERE trek_id = %s AND start_date > CURRENT_DATE
+    SELECT td.*, r.distance_km, r.max_altitude_m, r.description
+    FROM trek_details td
+    JOIN routes r ON r.route_id = td.route_id
+    WHERE td.trek_id = %s AND td.start_date > CURRENT_DATE
 """
 
 # --- The booking transaction, in this order ---
@@ -110,9 +112,10 @@ def show_form(request, trek_id, form, error=None, status=200):
         return not_found(request, "This trek does not exist.")
     with connect() as conn:
         trek = conn.execute(TREK_TO_BOOK, (number,)).fetchone()
-    if trek is None:
-        return not_found(request, "This trek cannot be booked.")
-    return page(request, "book.html", status, trek=trek, form=form, error=error,
+        if trek is None:
+            return not_found(request, "This trek cannot be booked.")
+        nights = conn.execute(ITINERARY, (trek["route_id"],)).fetchall()
+    return page(request, "book.html", status, trek=trek, nights=nights, form=form, error=error,
                 methods=check.PAYMENT_METHODS)
 
 

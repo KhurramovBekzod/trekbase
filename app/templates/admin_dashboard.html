@@ -13,6 +13,25 @@
   </table></div>
 </section>
 <section>
+  <h2>This month compared with last month</h2>
+  <p class="muted">{{ months[0].first_day.strftime("%B %Y") }} is not finished yet, so its numbers can still grow. Cancelled bookings are left out.</p>
+  <div class="stats">
+    {% for s in comparison %}
+    <div class="card">
+      <h3>{{ s.label }}</h3>
+      <p class="big">{{ s.now|money if s.is_money else s.now }}</p>
+      <p class="change">{% if s.change is none %}Nothing last month{% elif s.change > 0 %}<span class="up" aria-hidden="true">▲</span> {{ s.change }}% more than last month{% elif s.change < 0 %}<span class="down" aria-hidden="true">▼</span> {{ -s.change }}% less than last month{% else %}Same as last month{% endif %}</p>
+      <dl class="bars">
+        {% for month, value in [(months[0], s.now), (months[1], s.before)] %}
+        <dt>{{ month.first_day.strftime("%b") }}</dt>
+        <dd><span class="amount{{ ' last' if loop.index == 2 }}" style="width: {{ (60 * value / s.largest)|round(1) }}%"></span>{{ value|money if s.is_money else value }}</dd>
+        {% endfor %}
+      </dl>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+<section>
   <h2>Revenue per month and region</h2>
   <p class="muted">Money received, by payment date. Cancelled bookings are left out. Months without payments are not shown.</p>
   <div class="scroll"><table>
@@ -26,9 +45,10 @@
 <div class="two">
   <section>
     <h2>Guides by rating</h2>
+    <p class="legend"><span><i class="rate excellent">★</i> 4.5 or more</span> <span><i class="rate good">★</i> 4.0 or more</span> <span><i class="rate average">★</i> 3.5 or more</span> <span><i class="rate low">★</i> below 3.5</span></p>
     <div class="scroll"><table>
       <thead><tr><th class="num">Rank</th><th>Guide</th><th class="num">Rating</th><th class="num">Reviews</th></tr></thead>
-      <tbody>{% for g in guides %}<tr><td class="num">{{ g.rank }}</td><td>{{ g.full_name }}</td><td class="num">{{ g.average_rating }}</td><td class="num">{{ g.review_count }}</td></tr>{% endfor %}</tbody>
+      <tbody>{% for g in guides %}<tr><td class="num">{{ g.rank }}</td><td>{{ g.full_name }}</td>{% set level = "excellent" if g.average_rating >= 4.5 else "good" if g.average_rating >= 4 else "average" if g.average_rating >= 3.5 else "low" %}<td class="num">{{ g.average_rating }} <i class="rate {{ level }}" role="img" aria-label="{{ level }}" title="{{ level|capitalize }}">★</i></td><td class="num">{{ g.review_count }}</td></tr>{% endfor %}</tbody>
     </table></div>
   </section>
   <section>

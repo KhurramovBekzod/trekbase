@@ -70,12 +70,6 @@ ROUTE_REVIEWS = """
 """
 
 
-def like_pattern(name):
-    """%, _ and \\ have a special meaning in ILIKE, so they are escaped to search for them as text."""
-    escaped = name.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
-    return f"%{escaped}%"
-
-
 @router.get("/")
 def home(request: Request, region: str = "", difficulty: str = "", date_from: str = "",
          date_to: str = "", q: str = "", sort: str = "date"):
@@ -91,7 +85,7 @@ def home(request: Request, region: str = "", difficulty: str = "", date_from: st
                 "difficulty": check.choice(difficulty, "Difficulty", check.DIFFICULTIES, required=False),
                 "date_from": check.day(date_from, "From date", required=False),
                 "date_to": check.day(date_to, "To date", required=False),
-                "name": like_pattern(name) if name else None,
+                "name": check.like_pattern(name) if name else None,
             }
             if filters["date_from"] and filters["date_to"] and filters["date_from"] > filters["date_to"]:
                 raise check.InputError("The from date must not be after the to date.")
