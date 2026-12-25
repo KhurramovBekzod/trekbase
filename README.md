@@ -125,7 +125,7 @@ The full reasoning is in [docs/normalization.md](docs/normalization.md).
 
 Every query in the app uses parameters: the SQL text and the user input are sent to PostgreSQL separately, so input can never become a command. Sort columns come from a fixed whitelist.
 
-I tried 21 attacks against the running app and none worked. See [security/sql_injection.md](security/sql_injection.md) for the attacks, the results and a list of every SQL statement in the app. [security/sql_injection_demo.sql](security/sql_injection_demo.sql) shows an unsafe query being attacked in `psql`.
+I tried 23 attacks against the running app and none worked. See [security/sql_injection.md](security/sql_injection.md) for the attacks, the results and a list of every SQL statement in the app. [security/sql_injection_demo.sql](security/sql_injection_demo.sql) shows an unsafe query being attacked in `psql`.
 
 ## Project structure
 
