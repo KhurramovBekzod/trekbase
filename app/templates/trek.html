@@ -1,10 +1,23 @@
 {% extends "base.html" %}
 {% block title %}{{ trek.route_name }}{% endblock %}
+{% set photo = photos.get(trek.route_name) %}
 {% block content %}
 {% if booked %}<p class="notice success" role="status">Your booking is confirmed and paid. You can find it under <a href="/my-bookings">My bookings</a>.</p>{% endif %}
 <p class="back"><a href="/">&larr; All treks</a></p>
-<h1>{{ trek.route_name }}</h1>
-<p class="lead">{{ trek.description }}</p>
+<figure class="photo">
+  {% if photo %}<img src="/static/photos/{{ photo.file }}" alt="{{ photo.alt }}" width="1280" height="720">{% endif %}
+  <div class="over">
+    <h1>{{ trek.route_name }}</h1>
+    <p>{{ trek.description }}</p>
+    <ul class="facts">
+      <li><strong>{{ trek.duration_days }} days</strong> {{ trek.start_date|day }} to {{ trek.end_date|day }}</li>
+      <li><strong>{{ trek.distance_km }} km</strong> total distance</li>
+      <li><strong>{{ "{:,}".format(trek.max_altitude_m) }} m</strong> highest point</li>
+      <li><strong>{{ trek.difficulty|capitalize }}</strong> difficulty</li>
+    </ul>
+  </div>
+</figure>
+{% if photo %}<p class="credit">{{ photo.alt }}. Photo: <a href="{{ photo.page }}">{{ photo.author }}</a>, {% if photo.license_url %}<a href="{{ photo.license_url }}">{{ photo.license }}</a>{% else %}{{ photo.license }}{% endif %}, resized and cropped.</p>{% endif %}
 
 <div class="columns">
   <div class="card">
@@ -13,8 +26,6 @@
       <dl>
         <dt>Region</dt><dd>{{ trek.region_name }}</dd>
         <dt>Difficulty</dt><dd><span class="tag {{ trek.difficulty }}">{{ trek.difficulty|capitalize }}</span></dd>
-        <dt>Length</dt><dd>{{ trek.duration_days }} days, {{ trek.distance_km }} km</dd>
-        <dt>Highest point</dt><dd>{{ "{:,}".format(trek.max_altitude_m) }} m</dd>
       </dl>
     </section>
     <section>

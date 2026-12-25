@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Photo credits{% endblock %}
+{% block content %}
+<h1>Photo credits</h1>
+<p class="lead">The route photos come from Wikimedia Commons. Their photographers allow everyone to use them. They were resized and cropped for this website.</p>
+<div class="scroll">
+<table>
+  <thead><tr><th>Route</th><th>Photo</th><th>Photographer</th><th>Licence</th></tr></thead>
+  <tbody>
+    {% for route, photo in photos.items() %}
+    <tr><td>{{ route }}</td><td><a href="{{ photo.page }}">{{ photo.alt }}</a></td><td>{{ photo.author }}</td><td>{% if photo.license_url %}<a href="{{ photo.license_url }}">{{ photo.license }}</a>{% else %}{{ photo.license }}{% endif %}</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+</div>
+{% endblock %}

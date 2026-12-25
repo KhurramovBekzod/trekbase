@@ -76,6 +76,7 @@ button.danger:hover { color: #fff; background: var(--red); }
 .treks { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; list-style: none; margin: 0; padding: 0; }
 .treks li { position: relative; display: flex; flex-direction: column; gap: 8px; padding: 18px 20px; }
 .treks li:hover { border-color: var(--lake); box-shadow: 0 6px 18px rgb(15 66 86 / .16); }
+.treks img { display: block; width: calc(100% + 40px); height: auto; aspect-ratio: 16 / 9; margin: -18px -20px 6px; object-fit: cover; border-radius: 9px 9px 0 0; }
 .treks p { margin: 0; }
 .treks h3 { margin: 0; font-size: 1.25rem; line-height: 1.25; }
 .treks h3 a::after { content: ""; position: absolute; inset: 0; border-radius: 10px; }
@@ -84,7 +85,16 @@ button.danger:hover { color: #fff; background: var(--red); }
 .where { display: flex; justify-content: space-between; align-items: center; color: var(--muted); }
 .bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; margin-top: auto; padding-top: 12px; border-top: 1px solid var(--line); }
 
-/* Trek page */
+/* Trek page: the photo with the main details on top of it */
+.photo { position: relative; display: flex; align-items: end; min-height: 460px; margin: 0; overflow: hidden; color: #fff; background: var(--night); border-radius: 10px; }
+.photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.over { position: relative; width: 100%; padding: 120px 28px 24px; background: linear-gradient(rgb(10 40 54 / 0), rgb(10 40 54 / .78) 45%, rgb(10 40 54 / .92)); }
+.over h1 { margin: 0 0 6px; font-size: 2.6rem; }
+.over p { max-width: 62ch; margin: 0; font-size: 1.1rem; }
+.facts { display: flex; flex-wrap: wrap; gap: 10px 36px; margin: 18px 0 0; padding: 0; list-style: none; }
+.facts strong { display: block; font-size: 1.3rem; line-height: 1.2; }
+.credit { margin: 8px 0 24px; color: var(--muted); font-size: .88rem; }
+footer a { color: #fff; }
 .columns { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 24px; align-items: start; }
 .columns section:first-child > h2 { margin-top: 0; }
 aside { position: sticky; top: 20px; border-top: 6px solid var(--sun) !important; }
@@ -129,5 +139,10 @@ progress { width: 120px; height: 12px; vertical-align: middle; accent-color: var
   .hero.small { min-height: 150px; padding-top: 20px; background-size: auto 230px; }
   .hero.small h1 { font-size: 1.5rem; }
   .filters.search { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: -40px; padding: 16px; }
+  .photo { display: block; min-height: 0; }
+  .photo img { position: static; height: auto; }
+  .over { padding: 16px 18px 18px; background: none; }
+  .over h1 { font-size: 1.9rem; }
+  .facts { display: grid; grid-template-columns: 1fr 1fr; }
   header nav a { padding: 7px 9px; }
 }

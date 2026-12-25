@@ -42,7 +42,9 @@
 <h2 class="results">{{ treks|length }} upcoming trek{{ "s" if treks|length != 1 }}</h2>
 <ul class="treks">
   {% for t in treks %}
+  {% set photo = photos.get(t.route_name) %}
   <li class="card {{ t.difficulty }}">
+    {% if photo %}<img src="/static/photos/{{ photo.file }}" alt="{{ photo.alt }}" width="1280" height="720" loading="lazy">{% endif %}
     <p class="where">{{ t.region_name }} <span class="tag {{ t.difficulty }}">{{ t.difficulty|capitalize }}</span></p>
     <h3><a href="/treks/{{ t.trek_id }}">{{ t.route_name }}</a></h3>
     <p>{{ t.start_date|day }} to {{ t.end_date|day }}<br><span class="muted">{{ t.duration_days }} days</span></p>

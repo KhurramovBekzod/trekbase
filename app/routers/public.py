@@ -104,6 +104,11 @@ def home(request: Request, region: str = "", difficulty: str = "", date_from: st
                 error=error, difficulties=check.DIFFICULTIES, sort_options=SORT_COLUMNS)
 
 
+@router.get("/photo-credits")
+def photo_credits(request: Request):
+    return page(request, "photo_credits.html")
+
+
 @router.get("/treks/{trek_id}")
 def trek_detail(request: Request, trek_id: str, booked: str = ""):
     try:
