@@ -6,6 +6,7 @@ from fastapi.responses import RedirectResponse
 from psycopg import errors
 
 from app import validation as check
+from app.chart import monthly_graph
 from app.db import connect
 from app.pages import page
 
@@ -39,28 +40,34 @@ MONTHLY_REVENUE = """
     ORDER BY month DESC
 """
 
-# Two rows: this month first, then the month before. A month without payments gives 0, not a missing row.
-MONTH_COMPARISON = """
+# The last 12 months, oldest first. GENERATE_SERIES makes every month, so a month without payments shows 0.
+MONTHLY_STATISTICS = """
     WITH months AS (
         SELECT (DATE_TRUNC('month', CURRENT_DATE) - n * INTERVAL '1 month')::DATE AS first_day
-        FROM GENERATE_SERIES(0, 1) AS n
+        FROM GENERATE_SERIES(0, 11) AS n
+    ),
+    money AS (
+        SELECT DATE_TRUNC('month', p.paid_at)::DATE AS first_day, SUM(p.amount) AS money
+        FROM payments p
+        JOIN bookings b ON b.booking_id = p.booking_id
+        WHERE b.status <> 'cancelled'
+        GROUP BY 1
+    ),
+    new_bookings AS (
+        SELECT DATE_TRUNC('month', booked_at)::DATE AS first_day,
+               COUNT(*) AS bookings, SUM(group_size) AS people
+        FROM bookings
+        WHERE status <> 'cancelled'
+        GROUP BY 1
     )
     SELECT m.first_day,
-           (SELECT COALESCE(SUM(p.amount), 0)
-            FROM payments p
-            JOIN bookings b ON b.booking_id = p.booking_id
-            WHERE b.status <> 'cancelled'
-              AND p.paid_at >= m.first_day AND p.paid_at < m.first_day + INTERVAL '1 month') AS money,
-           (SELECT COUNT(*)
-            FROM bookings b
-            WHERE b.status <> 'cancelled'
-              AND b.booked_at >= m.first_day AND b.booked_at < m.first_day + INTERVAL '1 month') AS bookings,
-           (SELECT COALESCE(SUM(b.group_size), 0)
-            FROM bookings b
-            WHERE b.status <> 'cancelled'
-              AND b.booked_at >= m.first_day AND b.booked_at < m.first_day + INTERVAL '1 month') AS people
+           COALESCE(p.money, 0) AS money,
+           COALESCE(b.bookings, 0) AS bookings,
+           COALESCE(b.people, 0) AS people
     FROM months m
-    ORDER BY m.first_day DESC
+    LEFT JOIN money p ON p.first_day = m.first_day
+    LEFT JOIN new_bookings b ON b.first_day = m.first_day
+    ORDER BY m.first_day
 """
 
 GUIDE_RANKING = """
@@ -132,17 +139,9 @@ BOOKINGS = """
 """
 
 
-def compare_months(this_month, last_month):
-    """One entry per number, with the change in percent. There is no percent if last month was 0."""
-    result = []
-    for key, label in [("money", "Money received"), ("bookings", "New bookings"), ("people", "People booked")]:
-        now, before = this_month[key], last_month[key]
-        result.append({
-            "label": label, "is_money": key == "money", "now": now, "before": before,
-            "largest": max(now, before, 1),
-            "change": round(100 * (now - before) / before) if before else None,
-        })
-    return result
+def change(now, before):
+    """The change in percent. There is none if the month before was 0."""
+    return round(100 * (now - before) / before) if before else None
 
 
 @router.get("")
@@ -151,12 +150,15 @@ def dashboard(request: Request):
         reports = {
             "occupancy": conn.execute(OCCUPANCY).fetchall(),
             "revenue": conn.execute(MONTHLY_REVENUE).fetchall(),
-            "months": conn.execute(MONTH_COMPARISON).fetchall(),
+            "months": conn.execute(MONTHLY_STATISTICS).fetchall(),
             "guides": conn.execute(GUIDE_RANKING).fetchall(),
             "routes": conn.execute(POPULAR_ROUTES).fetchall(),
             "unpaid": conn.execute(UNPAID).fetchall(),
         }
-    return page(request, "admin_dashboard.html", comparison=compare_months(*reports["months"]), **reports)
+    last, this = reports["months"][-2:]
+    return page(request, "admin_dashboard.html", graph=monthly_graph(reports["months"]), this=this, last=last,
+                money_change=change(this["money"], last["money"]),
+                bookings_change=change(this["bookings"], last["bookings"]), **reports)
 
 
 def show_treks(request, form, error=None, status=200, created=False):

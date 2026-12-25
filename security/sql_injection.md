@@ -93,7 +93,7 @@ Each statement is a fixed constant at the top of its file. I checked every `exec
 | `bookings.py` | `BOOKINGS_BY_EMAIL` | email |
 | `bookings.py` | `LOCK_BOOKING` | booking id, email |
 | `bookings.py` | `CANCEL_BOOKING` | booking id |
-| `admin.py` | `OCCUPANCY`, `MONTHLY_REVENUE`, `MONTH_COMPARISON`, `GUIDE_RANKING`, `POPULAR_ROUTES`, `UNPAID` | none, no user input |
+| `admin.py` | `OCCUPANCY`, `MONTHLY_REVENUE`, `MONTHLY_STATISTICS`, `GUIDE_RANKING`, `POPULAR_ROUTES`, `UNPAID` | none, no user input |
 | `admin.py` | `ALL_TREKS`, `ROUTES`, `ACTIVE_GUIDES` | none, no user input |
 | `admin.py` | `CUSTOMERS` | search text, phone |
 | `admin.py` | `CREATE_TREK` | start date, price, capacity, route id, guide id |
